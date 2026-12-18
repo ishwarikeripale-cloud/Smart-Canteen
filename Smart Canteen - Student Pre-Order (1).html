@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Canteen — Skip the Recess Line</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FFFBF5',
+                        terracotta: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            200: '#fed7aa',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                        },
+                        chai: {
+                            800: '#4a2c11',
+                            900: '#2d1a0a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+        .animate-pulse-dot { animation: pulse-dot 2s infinite; }
+    </style>
+</head>
+<body class="bg-cream text-stone-800 font-sans antialiased selection:bg-terracotta-200 selection:text-chai-900">
+
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-cream/90 backdrop-blur-md border-b border-orange-200/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-18 flex items-center justify-between gap-3">
+            <!-- Brand -->
+            <a href="#" class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-terracotta-500 to-terracotta-600 flex items-center justify-center text-white shadow-sm">
+                    <i class="fa-solid fa-mug-hot text-lg"></i>
+                </div>
+                <div class="leading-tight">
+                    <span class="font-display font-extrabold text-lg sm:text-xl text-chai-900 tracking-tight">Smart<span class="text-terracotta-600">Canteen</span></span>
+                    <span class="hidden sm:block text-[11px] font-bold text-stone-500">Order ahead • Grab hot</span>
+                </div>
+            </a>
+
+            <!-- Open Status Badge -->
+            <div class="hidden md:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-emerald-200 shadow-sm text-xs font-bold text-stone-700">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse-dot"></span>
+                <span>Open: 9:15 AM – 4:15 PM</span>
+            </div>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-2">
+                <button id="nav-token-btn" onclick="openTokenModal()" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs sm:text-sm font-bold hover:bg-emerald-100 transition">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse-dot"></span>
+                    <span id="nav-token-label">#C-104</span>
+                </button>
+                <button onclick="openCartDrawer()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-chai-900 text-cream text-sm font-bold hover:bg-chai-800 active:scale-95 transition shadow-sm">
+                    <i class="fa-solid fa-bag-shopping text-terracotta-500"></i>
+                    <span>Cart</span>
+                    <span id="cart-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-terracotta-600 text-white text-[11px] font-extrabold">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <main class="pt-20 sm:pt-24 pb-20">
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-10 sm:py-12">
+            <div class="bg-gradient-to-br from-orange-50 via-white to-amber-50/70 rounded-3xl p-6 sm:p-10 border border-orange-200/80 shadow-sm relative overflow-hidden">
+                <div class="grid md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-7">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-orange-200 text-xs font-bold text-terracotta-700 mb-4 shadow-sm">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse-dot"></span>
+                            Open 9:15 AM – 4:15 PM • Pure Veg
+                        </div>
+                        <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-chai-900 leading-[1.12] tracking-tight">
+                            Skip the Recess Line.<br>
+                            <span class="text-terracotta-600">Grab Your Plate Hot.</span>
+                        </h1>
+                        <p class="mt-3 text-stone-600 text-base sm:text-lg font-medium max-w-xl">
+                            Pre-order your snacks & chai before the bell rings. Walk up during recess, flash your token, and eat in peace.
+                        </p>
+
+                        <!-- Recess Slot Quick Pills -->
+                        <div class="mt-6 flex flex-wrap gap-3">
+                            <div class="flex items-center gap-2.5 bg-white px-4 py-2.5 rounded-2xl border border-orange-200 shadow-sm">
+                                <span class="text-lg">⏱️</span>
+                                <div>
+                                    <div class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Short Recess</div>
+                                    <div class="text-sm font-extrabold text-chai-900">11:15 – 11:30 AM</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2.5 bg-white px-4 py-2.5 rounded-2xl border border-orange-200 shadow-sm">
+                                <span class="text-lg">🍛</span>
+                                <div>
+                                    <div class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Long Recess</div>
+                                    <div class="text-sm font-extrabold text-chai-900">1:30 – 2:15 PM</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-7">
+                            <a href="#menu" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-terracotta-600 text-white font-bold text-base shadow-lg shadow-terracotta-600/20 hover:bg-terracotta-700 transition">
+                                Order Now <i class="fa-solid fa-arrow-down text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Visual Card -->
+                    <div class="md:col-span-5 hidden md:flex justify-end">
+                        <div class="bg-white rounded-3xl p-6 border border-orange-200/80 shadow-md w-full max-w-xs text-center">
+                            <div class="w-12 h-12 rounded-2xl bg-terracotta-50 border border-terracotta-200 text-terracotta-600 flex items-center justify-center mx-auto mb-3 text-xl">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-chai-900 text-lg">Ready When You Are</h3>
+                            <p class="text-xs text-stone-500 font-medium mt-1">Pay online via UPI or Cash at the counter. Zero extra charges.</p>
+                            <div class="mt-4 pt-4 border-t border-orange-100 flex items-center justify-around text-xs font-bold text-stone-600">
+                                <span><i class="fa-solid fa-leaf text-emerald-600 mr-1"></i>100% Veg</span>
+                                <span><i class="fa-solid fa-bolt text-terracotta-500 mr-1"></i>Fast Pickup</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MENU SECTION ==================== -->
+        <section id="menu" class="max-w-6xl mx-auto px-4 sm:px-6 pt-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-chai-900">Today's Menu</h2>
+                    <p class="text-sm text-stone-500 font-medium">Freshly made, student-friendly prices.</p>
+                </div>
+
+                <!-- Category Filters -->
+                <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- Menu Grid -->
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-orange-200/70 bg-white py-6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-semibold text-stone-500">
+            <span class="text-chai-900 font-bold"><i class="fa-solid fa-mug-hot text-terracotta-600 mr-1"></i> SmartCanteen</span>
+            <span>Hours: 9:15 AM – 4:15 PM • Short Recess 11:15–11:30 AM • Long Recess 1:30–2:15 PM</span>
+        </div>
+    </footer>
+
+    <!-- ==================== SLIDE-OVER CART & CHECKOUT DRAWER ==================== -->
+    <div id="drawer-backdrop" onclick="closeCartDrawer()" class="fixed inset-0 bg-chai-900/45 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Header -->
+        <div class="px-5 py-4 bg-cream border-b border-orange-100 flex items-center justify-between">
+            <div>
+                <h2 class="font-display font-bold text-lg text-chai-900">Your Order & Payment</h2>
+                <p class="text-xs text-stone-500 font-medium">Review items, pick recess slot & pay</p>
+            </div>
+            <button onclick="closeCartDrawer()" class="w-9 h-9 rounded-full bg-white border border-orange-200 text-chai-900 hover:bg-orange-50 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Scrollable Content -->
+        <div class="flex-1 overflow-y-auto px-5 py-4 space-y-5">
+            <!-- Cart Items -->
+            <div id="cart-items" class="space-y-2.5"></div>
+
+            <!-- Empty State -->
+            <div id="cart-empty" class="hidden py-12 text-center">
+                <div class="text-5xl mb-3">🍽️</div>
+                <p class="font-bold text-chai-900">Your cart is empty</p>
+                <p class="text-xs text-stone-500 mt-1">Add your favorite snacks or chai to get started.</p>
+            </div>
+
+            <!-- Checkout Form & Payment -->
+            <div id="checkout-section" class="space-y-4 pt-4 border-t border-orange-100">
+                <!-- Student Details -->
+                <div class="space-y-3">
+                    <div>
+                        <label for="student-name" class="block text-xs font-bold text-chai-900 mb-1">Name / Roll No. <span class="text-terracotta-600">*</span></label>
+                        <input id="student-name" type="text" placeholder="e.g., Aarav / Roll 18" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-orange-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                    </div>
+
+                    <div>
+                        <label for="pickup-slot" class="block text-xs font-bold text-chai-900 mb-1">Pickup Recess Slot</label>
+                        <select id="pickup-slot" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-orange-200 text-sm font-bold text-chai-900 focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                            <option value="Short Recess (11:15 – 11:30 AM)">Short Recess (11:15 – 11:30 AM)</option>
+                            <option value="Long Recess (1:30 – 2:15 PM)">Long Recess (1:30 – 2:15 PM)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="kitchen-note" class="block text-xs font-bold text-chai-900 mb-1">Note for Kitchen (Optional)</label>
+                        <input id="kitchen-note" type="text" placeholder="e.g., Less sugar in chai, extra chutney" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-orange-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                    </div>
+                </div>
+
+                <!-- Payment Method Toggle -->
+                <div class="pt-3 border-t border-orange-100">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-2.5">Payment Method</h3>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="pay-tab-upi" onclick="setPaymentMethod('upi')" class="py-2.5 px-3 rounded-xl border-2 border-terracotta-500 bg-terracotta-50 text-terracotta-700 text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+                            <i class="fa-solid fa-qrcode"></i> Pay via UPI
+                        </button>
+                        <button type="button" id="pay-tab-cash" onclick="setPaymentMethod('cash')" class="py-2.5 px-3 rounded-xl border border-orange-200 bg-white text-stone-600 text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-orange-50 transition">
+                            <i class="fa-solid fa-money-bill-wave"></i> Cash at Counter
+                        </button>
+                    </div>
+                </div>
+
+                <!-- UPI Payment Card -->
+                <div id="upi-payment-card" class="bg-white rounded-2xl border border-orange-200 p-4 text-center shadow-sm">
+                    <div class="text-xs font-bold text-chai-900">Bank Of India - 3098</div>
+                    <p class="text-[11px] text-emerald-700 font-semibold mb-3">Scan with PhonePe / GPay / Paytm</p>
+
+                    <!-- Uploaded QR Image -->
+                    <div class="mx-auto w-48 h-48 bg-white rounded-xl border border-stone-200 p-2 flex items-center justify-center shadow-inner mb-3">
+                        <img src="19041.jpg" alt="PhonePe UPI QR Code" class="w-full h-full object-contain rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/300x300/fff7ed/9a3412?text=QR+19041.jpg';">
+                    </div>
+
+                    <!-- UPI ID & Copy Button -->
+                    <div class="flex items-center justify-between gap-2 bg-cream px-3 py-2 rounded-xl border border-orange-200 mb-3">
+                        <span class="text-xs font-extrabold text-chai-900 truncate select-all">9403980848@ibl</span>
+                        <button type="button" onclick="copyUpiId()" class="px-2.5 py-1 rounded-lg bg-white border border-orange-200 text-[11px] font-bold text-terracotta-700 hover:bg-terracotta-50 transition shrink-0">
+                            <i class="fa-regular fa-copy mr-1"></i>Copy UPI ID
+                        </button>
+                    </div>
+
+                    <!-- Deep Link Button -->
+                    <a id="upi-deep-link" href="upi://pay?pa=9403980848@ibl&pn=Smart%20Canteen&cu=INR" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 transition flex items-center justify-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-mobile-screen-button"></i> Pay via UPI App (<span id="upi-btn-amount">₹0</span>)
+                    </a>
+                </div>
+
+                <!-- Cash Info Card -->
+                <div id="cash-payment-card" class="hidden bg-amber-50 rounded-2xl border border-amber-200 p-4 text-xs text-amber-900 font-medium">
+                    <i class="fa-solid fa-circle-info text-amber-600 mr-1"></i>
+                    Please pay exact change (<strong id="cash-amount">₹0</strong>) when you show your digital token at the counter.
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div id="cart-footer" class="p-5 bg-cream border-t border-orange-200/70">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-sm font-bold text-stone-600">Total Amount</span>
+                <span id="cart-total" class="font-display text-xl font-extrabold text-chai-900">₹0</span>
+            </div>
+            <button id="confirm-order-btn" onclick="confirmOrder()" class="w-full py-3.5 rounded-2xl bg-terracotta-600 text-white font-bold text-sm sm:text-base shadow-lg shadow-terracotta-600/20 hover:bg-terracotta-700 active:scale-[0.99] transition flex items-center justify-center gap-2">
+                <span id="confirm-btn-text">I've Paid — Confirm Order</span>
+                <i class="fa-solid fa-check-circle"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== DIGITAL TOKEN MODAL ==================== -->
+    <div id="token-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-chai-900/55 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden">
+            <div class="bg-gradient-to-r from-terracotta-600 to-amber-500 p-6 text-white text-center relative">
+                <button onclick="closeTokenModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="text-[11px] font-bold uppercase tracking-wider bg-white/20 inline-block px-3 py-1 rounded-full mb-2">Digital Token</div>
+                <h2 id="token-number" class="font-display text-4xl font-extrabold tracking-tight">#C-104</h2>
+                <p id="token-slot" class="text-sm font-semibold text-orange-50 mt-1">Short Recess (11:15 – 11:30 AM)</p>
+                <p id="token-meta" class="text-xs text-white/90 mt-0.5 font-medium"></p>
+            </div>
+
+            <div class="p-6">
+                <!-- Status Progress Bar -->
+                <div class="mb-5">
+                    <div class="flex justify-between text-xs font-bold mb-2">
+                        <span id="status-text" class="text-terracotta-600 uppercase tracking-wide">Confirmed</span>
+                        <span id="status-eta" class="text-stone-500">Sent to kitchen</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-orange-100 rounded-full overflow-hidden">
+                        <div id="status-bar" class="h-full bg-gradient-to-r from-terracotta-500 to-emerald-500 rounded-full transition-all duration-700" style="width: 28%;"></div>
+                    </div>
+                    <div class="grid grid-cols-3 text-[11px] font-bold text-stone-400 mt-2">
+                        <span id="step-1" class="text-chai-900">Confirmed</span>
+                        <span id="step-2" class="text-center">Preparing</span>
+                        <span id="step-3" class="text-right">Ready!</span>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="bg-cream rounded-2xl p-4 border border-orange-100 mb-4 space-y-1.5">
+                    <div id="token-items" class="text-xs text-stone-700 font-semibold space-y-1"></div>
+                    <div id="token-note" class="hidden text-[11px] text-terracotta-700 bg-terracotta-50 px-2.5 py-1.5 rounded-lg border border-terracotta-100 font-semibold mt-2"></div>
+                    <div class="flex justify-between text-sm font-extrabold text-chai-900 pt-2 mt-2 border-t border-orange-200/70">
+                        <span id="token-pay-badge">Paid via UPI</span>
+                        <span id="token-total">₹0</span>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex gap-2">
+                    <button onclick="simulateReady()" class="flex-1 py-3 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold hover:bg-emerald-100 transition">
+                        <i class="fa-solid fa-bolt mr-1"></i> Simulate Ready
+                    </button>
+                    <button onclick="closeTokenModal()" class="flex-1 py-3 rounded-xl bg-chai-900 text-white text-xs font-bold hover:bg-chai-800 transition">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-chai-900 text-cream px-5 py-3 rounded-2xl shadow-xl text-sm font-bold flex items-center gap-2 opacity-0 translate-y-4 pointer-events-none transition-all duration-300">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-msg">Done</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Exact 8 Menu Items (text-first without course photos)
+        const menuItems = [
+            {
+                id: 1,
+                name: "Masala Dosa",
+                category: "Breakfast & Snacks",
+                price: 50,
+                desc: "Crispy golden dosa with spiced aloo masala, coconut chutney & sambar."
+            },
+            {
+                id: 2,
+                name: "Idali",
+                category: "Breakfast & Snacks",
+                price: 30,
+                desc: "Soft steamed idlis served hot with sambar & fresh chutney."
+            },
+            {
+                id: 3,
+                name: "Kanda Poha",
+                category: "Breakfast & Snacks",
+                price: 25,
+                desc: "Classic onion poha topped with crunchy peanuts, lemon & sev."
+            },
+            {
+                id: 4,
+                name: "Upama",
+                category: "Breakfast & Snacks",
+                price: 25,
+                desc: "Warm rava upma tempered with mustard seeds & curry leaves."
+            },
+            {
+                id: 5,
+                name: "Shira",
+                category: "Breakfast & Snacks",
+                price: 30,
+                desc: "Sweet, ghee-roasted suji shira with a hint of cardamom."
+            },
+            {
+                id: 6,
+                name: "Cold Coffee",
+                category: "Beverages",
+                price: 40,
+                desc: "Thick, frothy & chilled coffee to beat the afternoon slump."
+            },
+            {
+                id: 7,
+                name: "Chai",
+                category: "Beverages",
+                price: 15,
+                desc: "Kadak adrak chai — the real engine behind every college day."
+            },
+            {
+                id: 8,
+                name: "Lemon Tea",
+                category: "Beverages",
+                price: 20,
+                desc: "Light, tangy & refreshing hot ginger-lemon tea."
+            }
+        ];
+
+        const categories = ["All", "Breakfast & Snacks", "Beverages"];
+        let activeCategory = "All";
+        let cart = {};
+        let paymentMethod = "upi";
+        let statusTimer = null;
+
+        // Render Category Filter Tabs
+        function renderCategories() {
+            const container = document.getElementById("category-tabs");
+            container.innerHTML = categories.map(cat => {
+                const isActive = cat === activeCategory;
+                return `<button onclick="setCategory('${cat}')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition border ${
+                    isActive
+                        ? "bg-chai-900 text-cream border-chai-900 shadow-sm"
+                        : "bg-white text-stone-700 border-orange-200 hover:bg-orange-50"
+                }">${cat}</button>`;
+            }).join("");
+        }
+
+        function setCategory(cat) {
+            activeCategory = cat;
+            renderCategories();
+            renderMenu();
+        }
+
+        // Render clean text-first Menu Cards
+        function renderMenu() {
+            const grid = document.getElementById("menu-grid");
+            const filtered = menuItems.filter(item => activeCategory === "All" || item.category === activeCategory);
+
+            grid.innerHTML = filtered.map(item => {
+                const qty = cart[item.id] || 0;
+                return `
+                    <div class="bg-white rounded-2xl border border-orange-200/70 p-4 shadow-sm hover:shadow-md hover:border-terracotta-300 transition flex flex-col">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-[10px] font-bold text-emerald-700">
+                                <span class="w-2.5 h-2.5 rounded-sm border border-emerald-600 flex items-center justify-center">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                                </span>
+                                VEG
+                            </span>
+                            <span class="text-[11px] font-bold text-stone-400">${item.category}</span>
+                        </div>
+                        <div class="flex items-start justify-between gap-2 mb-1.5">
+                            <h3 class="font-display font-bold text-chai-900 text-base">${item.name}</h3>
+                            <span class="font-display font-extrabold text-terracotta-600 text-base shrink-0">₹${item.price}</span>
+                        </div>
+                        <p class="text-xs text-stone-500 font-medium leading-relaxed mb-4 flex-1">${item.desc}</p>
+                        ${qty === 0 ? `
+                            <button onclick="updateQty(${item.id}, 1)" class="w-full py-2.5 rounded-xl bg-terracotta-50 text-terracotta-700 border border-terracotta-200 font-bold text-sm hover:bg-terracotta-600 hover:text-white hover:border-terracotta-600 transition">
+                                Add +
+                            </button>
+                        ` : `
+                            <div class="flex items-center justify-between bg-chai-900 text-cream rounded-xl p-1">
+                                <button onclick="updateQty(${item.id}, -1)" class="w-9 h-8 rounded-lg hover:bg-chai-800 flex items-center justify-center transition">
+                                    <i class="fa-solid fa-minus text-xs"></i>
+                                </button>
+                                <span class="text-sm font-bold">${qty}</span>
+                                <button onclick="updateQty(${item.id}, 1)" class="w-9 h-8 rounded-lg bg-terracotta-600 hover:bg-terracotta-700 flex items-center justify-center transition">
+                                    <i class="fa-solid fa-plus text-xs"></i>
+                                </button>
+                            </div>
+                        `}
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // Cart Quantity Logic
+        function updateQty(id, delta) {
+            const next = (cart[id] || 0) + delta;
+            const item = menuItems.find(i => i.id === id);
+            if (next <= 0) {
+                delete cart[id];
+            } else {
+                cart[id] = next;
+                if (delta > 0 && next === 1) showToast(`Added ${item.name}`);
+            }
+            updateCartUI();
+            renderMenu();
+        }
+
+        function updateCartUI() {
+            const count = Object.values(cart).reduce((a, b) => a + b, 0);
+            document.getElementById("cart-count").textContent = count;
+
+            const itemsEl = document.getElementById("cart-items");
+            const emptyEl = document.getElementById("cart-empty");
+            const checkoutEl = document.getElementById("checkout-section");
+            const footerEl = document.getElementById("cart-footer");
+
+            if (count === 0) {
+                itemsEl.innerHTML = "";
+                emptyEl.classList.remove("hidden");
+                checkoutEl.classList.add("hidden");
+                footerEl.classList.add("hidden");
+                return;
+            }
+
+            emptyEl.classList.add("hidden");
+            checkoutEl.classList.remove("hidden");
+            footerEl.classList.remove("hidden");
+
+            let total = 0;
+            itemsEl.innerHTML = Object.entries(cart).map(([id, qty]) => {
+                const item = menuItems.find(i => i.id === Number(id));
+                const line = item.price * qty;
+                total += line;
+                return `
+                    <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-cream border border-orange-200/70">
+                        <div class="min-w-0">
+                            <div class="font-bold text-sm text-chai-900 truncate">${item.name}</div>
+                            <div class="text-xs text-stone-500 font-medium">₹${item.price} each</div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="flex items-center bg-white border border-orange-200 rounded-lg">
+                                <button onclick="updateQty(${item.id}, -1)" class="w-7 h-7 flex items-center justify-center text-stone-600"><i class="fa-solid fa-minus text-[10px]"></i></button>
+                                <span class="w-5 text-center text-xs font-bold">${qty}</span>
+                                <button onclick="updateQty(${item.id}, 1)" class="w-7 h-7 flex items-center justify-center text-terracotta-600"><i class="fa-solid fa-plus text-[10px]"></i></button>
+                            </div>
+                            <span class="text-sm font-bold text-chai-900 w-9 text-right">₹${line}</span>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            document.getElementById("cart-total").textContent = `₹${total}`;
+            document.getElementById("upi-btn-amount").textContent = `₹${total}`;
+            document.getElementById("cash-amount").textContent = `₹${total}`;
+            document.getElementById("upi-deep-link").href = `upi://pay?pa=9403980848@ibl&pn=Smart%20Canteen&am=${total}&cu=INR`;
+        }
+
+        // Drawer Open/Close
+        function openCartDrawer() {
+            const drawer = document.getElementById("cart-drawer");
+            const backdrop = document.getElementById("drawer-backdrop");
+            backdrop.classList.remove("hidden");
+            setTimeout(() => backdrop.classList.remove("opacity-0"), 10);
+            drawer.classList.remove("translate-x-full");
+        }
+
+        function closeCartDrawer() {
+            const drawer = document.getElementById("cart-drawer");
+            const backdrop = document.getElementById("drawer-backdrop");
+            backdrop.classList.add("opacity-0");
+            drawer.classList.add("translate-x-full");
+            setTimeout(() => backdrop.classList.add("hidden"), 300);
+        }
+
+        // Payment Method Toggle
+        function setPaymentMethod(method) {
+            paymentMethod = method;
+            const upiTab = document.getElementById("pay-tab-upi");
+            const cashTab = document.getElementById("pay-tab-cash");
+            const upiCard = document.getElementById("upi-payment-card");
+            const cashCard = document.getElementById("cash-payment-card");
+            const btnText = document.getElementById("confirm-btn-text");
+
+            if (method === "upi") {
+                upiTab.className = "py-2.5 px-3 rounded-xl border-2 border-terracotta-500 bg-terracotta-50 text-terracotta-700 text-xs font-extrabold flex items-center justify-center gap-1.5 transition";
+                cashTab.className = "py-2.5 px-3 rounded-xl border border-orange-200 bg-white text-stone-600 text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-orange-50 transition";
+                upiCard.classList.remove("hidden");
+                cashCard.classList.add("hidden");
+                btnText.textContent = "I've Paid — Confirm Order";
+            } else {
+                cashTab.className = "py-2.5 px-3 rounded-xl border-2 border-terracotta-500 bg-terracotta-50 text-terracotta-700 text-xs font-extrabold flex items-center justify-center gap-1.5 transition";
+                upiTab.className = "py-2.5 px-3 rounded-xl border border-orange-200 bg-white text-stone-600 text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-orange-50 transition";
+                cashCard.classList.remove("hidden");
+                upiCard.classList.add("hidden");
+                btnText.textContent = "Confirm Order (Pay Cash)";
+            }
+        }
+
+        // Copy UPI ID (iFrame-safe)
+        function copyUpiId() {
+            const temp = document.createElement("textarea");
+            temp.value = "9403980848@ibl";
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand("copy");
+                showToast("Copied UPI ID: 9403980848@ibl");
+            } catch (err) {
+                showToast("UPI ID: 9403980848@ibl");
+            }
+            document.body.removeChild(temp);
+        }
+
+        // Confirm Order & Show Digital Token
+        function confirmOrder() {
+            const studentName = document.getElementById("student-name").value.trim();
+            if (!studentName) {
+                showToast("Please enter your Name / Roll No.");
+                document.getElementById("student-name").focus();
+                return;
+            }
+
+            const slot = document.getElementById("pickup-slot").value;
+            const note = document.getElementById("kitchen-note").value.trim();
+            const token = `#C-${Math.floor(100 + Math.random() * 899)}`;
+
+            let total = 0;
+            const itemsHtml = Object.entries(cart).map(([id, qty]) => {
+                const item = menuItems.find(i => i.id === Number(id));
+                total += item.price * qty;
+                return `<div class="flex justify-between"><span>${qty}x ${item.name}</span><span>₹${item.price * qty}</span></div>`;
+            }).join("");
+
+            // Populate Token Modal
+            document.getElementById("token-number").textContent = token;
+            document.getElementById("token-slot").textContent = slot;
+            document.getElementById("token-meta").textContent = `For: ${studentName}`;
+            document.getElementById("token-items").innerHTML = itemsHtml;
+            document.getElementById("token-total").textContent = `₹${total}`;
+            document.getElementById("token-pay-badge").textContent = paymentMethod === "upi" ? "Paid via UPI" : "Pay Cash at Counter";
+
+            const noteEl = document.getElementById("token-note");
+            if (note) {
+                noteEl.textContent = `Note: "${note}"`;
+                noteEl.classList.remove("hidden");
+            } else {
+                noteEl.classList.add("hidden");
+            }
+
+            // Update Navbar Token Button
+            document.getElementById("nav-token-label").textContent = token;
+            const navBtn = document.getElementById("nav-token-btn");
+            navBtn.classList.remove("hidden");
+            navBtn.classList.add("inline-flex");
+
+            // Reset Cart
+            cart = {};
+            document.getElementById("kitchen-note").value = "";
+            updateCartUI();
+            renderMenu();
+            closeCartDrawer();
+            openTokenModal();
+            startStatusProgress();
+        }
+
+        // Token Status Simulation
+        function startStatusProgress() {
+            if (statusTimer) clearTimeout(statusTimer);
+            const bar = document.getElementById("status-bar");
+            const text = document.getElementById("status-text");
+            const eta = document.getElementById("status-eta");
+            const s2 = document.getElementById("step-2");
+            const s3 = document.getElementById("step-3");
+
+            bar.style.width = "28%";
+            text.textContent = "Confirmed";
+            text.className = "text-terracotta-600 uppercase tracking-wide";
+            eta.textContent = "Sent to kitchen";
+            s2.className = "text-center text-stone-400";
+            s3.className = "text-right text-stone-400";
+
+            statusTimer = setTimeout(() => {
+                bar.style.width = "64%";
+                text.textContent = "Preparing";
+                text.className = "text-amber-600 uppercase tracking-wide";
+                eta.textContent = "Fresh on the tawa";
+                s2.className = "text-center text-chai-900";
+            }, 3500);
+
+            statusTimer = setTimeout(() => {
+                simulateReady();
+            }, 8000);
+        }
+
+        function simulateReady() {
+            if (statusTimer) clearTimeout(statusTimer);
+            document.getElementById("status-bar").style.width = "100%";
+            const text = document.getElementById("status-text");
+            text.textContent = "Ready for Pickup";
+            text.className = "text-emerald-600 uppercase tracking-wide";
+            document.getElementById("status-eta").textContent = "Hot & waiting at counter!";
+            document.getElementById("step-2").className = "text-center text-chai-900";
+            document.getElementById("step-3").className = "text-right text-emerald-600";
+            showToast("Order is Ready for Pickup!");
+        }
+
+        function openTokenModal() {
+            const modal = document.getElementById("token-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeTokenModal() {
+            const modal = document.getElementById("token-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        // Toast Helper
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toast-msg").textContent = msg;
+            toast.classList.remove("opacity-0", "translate-y-4");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("opacity-0", "translate-y-4");
+            }, 2400);
+        }
+
+        // Init
+        window.addEventListener("DOMContentLoaded", () => {
+            renderCategories();
+            renderMenu();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
